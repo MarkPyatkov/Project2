@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DINAMO MOSCOW Fan Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <h1><img src="Ava.png" alt="" style="width: 40px; height: 40px; border-radius: 50%; vertical-align: middle; margin-right: 10px;">DINAMO MOSCOW Fan Shop</h1>
+            
+            <div class="auth-box">
+                <input type="text" id="username-input" placeholder="Ваше имя" autocomplete="off">
+                <button id="btn-login" class="btn btn-primary">Войти в аккаунт</button>
+                
+                <input type="text" id="promo-input" placeholder="Промокод" autocomplete="off">
+                <button id="btn-promo" class="btn btn-success">Активировать</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="dashboard-panel">
+            <div>
+                <p>Покупатель: <strong id="display-username">Гость</strong></p>
+                <p>Ваш баланс: $<strong id="display-balance">0</strong></p>
+                <p>Статус заказа: <strong id="display-status">Не оформлен</strong></p>
+            </div>
+            <div class="actions">
+                <button id="btn-save" class="btn btn-success" disabled>Сохранить корзину</button>
+                <button id="btn-checkout" class="btn btn-danger">Оформить заказ</button>
+            </div>
+        </section>
+
+        <div class="shop-grid">
+            <section>
+                <h2>Витрина товаров</h2>
+                <div id="products-list" class="cards-grid">
+                    </div>
+            </section>
+
+            <section>
+                <h2>Ваша корзина</h2>
+                <div id="cart-list" class="cards-grid">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
