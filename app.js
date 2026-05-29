@@ -4,12 +4,12 @@ let appState = {
     orderStatus: "Не оформлен",
     cart: [],
     products: [
-        { id: 1, name: "Футбольный мяч", price: 40, type: "regular" },
-        { id: 2, name: "Кожаные бутсы", price: 80, type: "premium" },
-        { id: 3, name: "Игровая футболка", price: 50, type: "premium" },
-        { id: 4, name: "Шарф болельщика", price: 15, type: "regular" }
+        { id: 1, name: "Футбольный мяч DINAMO", price: 40, type: "regular" },
+        { id: 2, name: "Фирминные бутсы DINAMO", price: 80, type: "premium" },
+        { id: 3, name: "Игровая футболка DINAMO", price: 50, type: "premium" },
+        { id: 4, name: "Шарф болельщика DINAMO", price: 15, type: "regular" }
     ],
-    isPromoUsed: false 
+    promoused: false 
 };
 
 let url = "https://jsonplaceholder.typicode.com/posts";
@@ -20,9 +20,9 @@ let btnLogin = document.getElementById('btn-login');
 let btnPromo = document.getElementById('btn-promo');
 let btnSave = document.getElementById('btn-save');
 let btnCheckout = document.getElementById('btn-checkout');
-let displayUsername = document.getElementById('display-username');
-let displayBalance = document.getElementById('display-balance');
-let displayStatus = document.getElementById('display-status');
+let username = document.getElementById('display-username');
+let bal = document.getElementById('display-balance');
+let stata = document.getElementById('display-status');
 let products = document.getElementById('products-list');
 let cart = document.getElementById('cart-list');
 
@@ -39,14 +39,14 @@ btnLogin.addEventListener('click', function() {
 btnPromo.addEventListener('click', function() {
     let code = promo.value.trim().toUpperCase();
     
-    if (appState.isPromoUsed) {
+    if (appState.promoused) {
         alert("Вы уже активировали промокод!");
         return;
     }
 
     if (code === "DINAMO") {
         appState.balance = appState.balance + 150;
-        appState.isPromoUsed = true;
+        appState.promoused = true;
         promo.value = "";
         alert("Промокод DINAMO успешно активирован! Вам начислено $150.");
         nachalo();
@@ -72,9 +72,9 @@ user.addEventListener('input', function() {
 });
 
 function nachalo() {
-    displayUsername.textContent = appState.username || "Гость";
-    displayBalance.textContent = appState.balance;
-    displayStatus.textContent = appState.orderStatus;
+    username.textContent = appState.username || "Гость";
+    bal.textContent = appState.balance;
+    stata.textContent = appState.orderStatus;
 
     if (appState.username) {
         btnSave.disabled = false;
@@ -82,7 +82,7 @@ function nachalo() {
         btnSave.disabled = true;
     }
 
-    if (appState.isPromoUsed) {
+    if (appState.promoused) {
         btnPromo.disabled = true;
         btnPromo.textContent = "Использован";
     } else {
@@ -176,7 +176,7 @@ function checkout() {
 }
 
 function loadCart(name) {
-    let savedData = localStorage.getItem(name);
+    let savedData = stor.getItem(name);
 
     fetch(url + "/1")
         .then(function(res) { return res.json(); })
@@ -189,7 +189,7 @@ function loadCart(name) {
                 appState.balance = 0; 
                 appState.orderStatus = "Не оформлен";
                 appState.cart = [];
-                appState.isPromoUsed = false;
+                appState.promoused = false;
                 appState.products = [
                     { id: 1, name: "Футбольный мяч", price: 40, type: "regular" },
                     { id: 2, name: "Кожаные бутсы", price: 80, type: "premium" },
@@ -207,7 +207,7 @@ function loadCart(name) {
 }
 
 function saveCart() {
-    localStorage.setItem(appState.username, JSON.stringify(appState));
+    stor.setItem(appState.username, JSON.stringify(appState));
 
     fetch(url, {
         method: 'POST',
